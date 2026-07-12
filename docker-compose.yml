@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: flowstate_db
+    environment:
+      POSTGRES_DB: flowstatedb
+      POSTGRES_USER: flowstate
+      POSTGRES_PASSWORD: flowstatepassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - flowstate-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: flowstate_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=postgres
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/flowstatedb
+      - SPRING_DATASOURCE_USERNAME=flowstate
+      - SPRING_DATASOURCE_PASSWORD=flowstatepassword
+    depends_on:
+      - db
+    networks:
+      - flowstate-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: flowstate_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - flowstate-network
+
+volumes:
+  pgdata:
+
+networks:
+  flowstate-network:
+    driver: bridge

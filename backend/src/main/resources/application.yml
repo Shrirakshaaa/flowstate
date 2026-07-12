@@ -1,0 +1,61 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: flowstate
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:h2:mem:flowstatedb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+flowstate:
+  jwt:
+    secret: 407f394532e8fb7a3c306d86015a999268f71253e6b72d23019808d4b2959846
+    expiration: 86400000 # 24 hours
+
+server:
+  port: 8081
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/flowstatedb
+    username: flowstate
+    password: flowstatepassword
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+flowstate:
+  jwt:
+    secret: 407f394532e8fb7a3c306d86015a999268f71253e6b72d23019808d4b2959846
+    expiration: 86400000 # 24 hours
+
+server:
+  port: 8081

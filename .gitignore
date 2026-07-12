@@ -1,0 +1,22 @@
+# OS-specific
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE / Editors
+.idea/
+.vscode/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Build directories at root (if any)
+node_modules/
+dist/
+target/
+out/
+build/
+.gradle/

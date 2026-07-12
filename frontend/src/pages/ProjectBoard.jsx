@@ -113,7 +113,8 @@ export const ProjectBoard = () => {
   };
 
   const setupWebSocket = () => {
-    const socket = new SockJS('http://localhost:8081/ws');
+    const wsUrl = import.meta.env.VITE_WS_BASE_URL || 'http://localhost:8081/ws';
+    const socket = new SockJS(wsUrl);
     const client = new Client({
       webSocketFactory: () => socket,
       reconnectDelay: 5000,
